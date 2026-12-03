@@ -1,0 +1,9 @@
+{
+  "id": "HalfPixelFix",
+  "name": "Half-Pixel Fix",
+  "version": "1.0.0",
+  "author": "HalfPixelFix",
+  "works": "0.0.1-dev",
+  "multiplayer": "client",
+  "description": "Fixes 1-pixel texture-atlas bleeding lines in FNA by removing the legacy Direct3D 9 -0.5px offset from UrGenericSpriteBatchBase."
+}

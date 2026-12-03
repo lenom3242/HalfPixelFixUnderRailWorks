@@ -1,0 +1,7 @@
+bin/
+obj/
+export/
+.vs/
+*.user
+*.suo
+Directory.Build.props

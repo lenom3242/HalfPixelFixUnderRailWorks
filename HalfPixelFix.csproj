@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <AssemblyName>HalfPixelFix</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
+    <UseHarmony>true</UseHarmony>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <UnderRailPath Condition="'$(UnderRailPath)' == '' and Exists('$(HOME)/.local/share/Steam/steamapps/common/Underrail/underrail.exe')">$(HOME)/.local/share/Steam/steamapps/common/Underrail</UnderRailPath>
+    <UnderRailPath Condition="'$(UnderRailPath)' == '' and Exists('C:\Program Files (x86)\Steam\steamapps\common\Underrail\underrail.exe')">C:\Program Files (x86)\Steam\steamapps\common\Underrail</UnderRailPath>
+    <UnderRailPath Condition="'$(UnderRailPath)' == '' and Exists('$(HOME)/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Underrail/underrail.exe')">$(HOME)/.var/app/com.valvesoftware.Steam/.local/share/Steam/steamapps/common/Underrail</UnderRailPath>
+    <UnderRailPath Condition="'$(UnderRailPath)' == '' and Exists('C:\Program Files\Steam\steamapps\common\Underrail\underrail.exe')">C:\Program Files\Steam\steamapps\common\Underrail</UnderRailPath>
+    <UnderRailPath Condition="'$(UnderRailPath)' == '' and Exists('C:\GOG Games\Underrail\underrail.exe')">C:\GOG Games\Underrail</UnderRailPath>
+    <UnderRailPath Condition="'$(UnderRailPath)' == '' and Exists('C:\Program Files (x86)\GOG Galaxy\Games\Underrail\underrail.exe')">C:\Program Files (x86)\GOG Galaxy\Games\Underrail</UnderRailPath>
+    <UnderRailWorksPath Condition="'$(UnderRailWorksPath)' == ''">$(UnderRailPath)/UnderRailWorks</UnderRailWorksPath>
+  </PropertyGroup>
+
+  <Import Project="$(UnderRailWorksPath)/sdk/UnderRailWorks.Mod.targets" Condition="Exists('$(UnderRailWorksPath)/sdk/UnderRailWorks.Mod.targets')" />
+  <ItemGroup>
+    <Reference Include="$(UnderRailWorksPath)/dotnet/shared/Microsoft.NETCore.App/*/System.*.dll"
+               Exclude="$(UnderRailWorksPath)/dotnet/shared/Microsoft.NETCore.App/*/*.Native.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(UnderRailWorksPath)/dotnet/shared/Microsoft.NETCore.App/*/mscorlib.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(UnderRailWorksPath)/dotnet/shared/Microsoft.NETCore.App/*/netstandard.dll">
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="$(UnderRailWorksPath)/dotnet/shared/Microsoft.NETCore.App/*/Microsoft.CSharp.dll">
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+  <Target Name="NoUnderRailWorks" BeforeTargets="ResolveAssemblyReferences;Build" Condition="!Exists('$(UnderRailWorksPath)/sdk/UnderRailWorks.Mod.targets')">
+    <Error Text="UnderRailWorks isn't installed at UnderRailPath='$(UnderRailPath)' (no UnderRailWorks/UnderRailWorks.dll there). Install it, then set UnderRailPath to the game folder (Directory.Build.props, an environment variable or -p:UnderRailPath=...)." />
+  </Target>
+</Project>
